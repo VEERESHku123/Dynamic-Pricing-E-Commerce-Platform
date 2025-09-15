@@ -9,8 +9,14 @@ const AddProduct = () => {
     price: "",
     category: "",
     stockQuantity: "",
+    initialStockQuantity: "",
     releaseDate: "",
     productAvailable: false,
+    weekendPriceMultiplier: "",
+    weekdayPriceMultiplier: "",
+    happyHourDiscount: "",
+    happyHourStart: "",
+    happyHourEnd: ""
   });
   const [image, setImage] = useState(null);
 
@@ -36,7 +42,13 @@ const AddProduct = () => {
       ...product,
       price: parseFloat(product.price),
       stockQuantity: parseInt(product.stockQuantity),
+      initialStockQuantity: parseInt(product.initialStockQuantity || product.stockQuantity),
       productAvailable: Boolean(product.productAvailable),
+      weekendPriceMultiplier: product.weekendPriceMultiplier ? parseFloat(product.weekendPriceMultiplier) : null,
+      weekdayPriceMultiplier: product.weekdayPriceMultiplier ? parseFloat(product.weekdayPriceMultiplier) : null,
+      happyHourDiscount: product.happyHourDiscount ? parseFloat(product.happyHourDiscount) : null,
+      happyHourStart: product.happyHourStart || null,
+      happyHourEnd: product.happyHourEnd || null
     };
 
     formData.append("imageFile", image);
@@ -149,6 +161,19 @@ const AddProduct = () => {
           </div>
 
           <div className="col-md-4">
+            <label className="form-label"><h6>Initial Stock Quantity</h6></label>
+            <input
+              type="number"
+              className="form-control"
+              placeholder="Initial Stock"
+              name="initialStockQuantity"
+              value={product.initialStockQuantity}
+              onChange={handleInputChange}
+              required
+            />
+          </div>
+
+          <div className="col-md-4">
             <label className="form-label"><h6>Release Date</h6></label>
             <input
               type="date"
@@ -157,6 +182,67 @@ const AddProduct = () => {
               value={product.releaseDate}
               onChange={handleInputChange}
               required
+            />
+          </div>
+
+          <div className="col-md-4">
+            <label className="form-label"><h6>Weekend Price Multiplier</h6></label>
+            <input
+              type="number"
+              step="0.01"
+              className="form-control"
+              placeholder="Eg: 1.1 for 10% increase"
+              name="weekendPriceMultiplier"
+              value={product.weekendPriceMultiplier}
+              onChange={handleInputChange}
+            />
+          </div>
+
+          <div className="col-md-4">
+            <label className="form-label"><h6>Weekday Price Multiplier</h6></label>
+            <input
+              type="number"
+              step="0.01"
+              className="form-control"
+              placeholder="Eg: 0.9 for 10% discount"
+              name="weekdayPriceMultiplier"
+              value={product.weekdayPriceMultiplier}
+              onChange={handleInputChange}
+            />
+          </div>
+
+          <div className="col-md-4">
+            <label className="form-label"><h6>Happy Hour Discount (%)</h6></label>
+            <input
+              type="number"
+              step="0.1"
+              className="form-control"
+              placeholder="Eg: 15 for 15% discount"
+              name="happyHourDiscount"
+              value={product.happyHourDiscount}
+              onChange={handleInputChange}
+            />
+          </div>
+
+          <div className="col-md-4">
+            <label className="form-label"><h6>Happy Hour Start</h6></label>
+            <input
+              type="time"
+              className="form-control"
+              name="happyHourStart"
+              value={product.happyHourStart}
+              onChange={handleInputChange}
+            />
+          </div>
+
+          <div className="col-md-4">
+            <label className="form-label"><h6>Happy Hour End</h6></label>
+            <input
+              type="time"
+              className="form-control"
+              name="happyHourEnd"
+              value={product.happyHourEnd}
+              onChange={handleInputChange}
             />
           </div>
 

@@ -16,6 +16,12 @@ const UpdateProduct = () => {
     releaseDate: "",
     productAvailable: false,
     stockQuantity: "",
+    initialStockQuantity: "",
+    weekendPriceMultiplier: "",
+    weekdayPriceMultiplier: "",
+    happyHourDiscount: "",
+    happyHourStart: "",
+    happyHourEnd: ""
   });
 
   useEffect(() => {
@@ -26,14 +32,21 @@ const UpdateProduct = () => {
         );
 
         setProduct(response.data);
-      
+        setUpdateProduct({
+          ...response.data,
+          weekendPriceMultiplier: response.data.weekendPriceMultiplier || "",
+          weekdayPriceMultiplier: response.data.weekdayPriceMultiplier || "",
+          happyHourDiscount: response.data.happyHourDiscount || "",
+          happyHourStart: response.data.happyHourStart || "",
+          happyHourEnd: response.data.happyHourEnd || ""
+        });
+
         const responseImage = await axios.get(
           `http://localhost:9090/api/product/${id}/image`,
           { responseType: "blob" }
         );
        const imageFile = await converUrlToFile(responseImage.data,response.data.imageName)
         setImage(imageFile);     
-        setUpdateProduct(response.data);
       } catch (error) {
         console.error("Error fetching product:", error);
       }
@@ -55,13 +68,21 @@ const UpdateProduct = () => {
  
   const handleSubmit = async(e) => {
     e.preventDefault();
-    console.log("images", image)
-    console.log("productsdfsfsf", updateProduct)
+    
+    const updatedProductData = {
+      ...updateProduct,
+      weekendPriceMultiplier: updateProduct.weekendPriceMultiplier ? parseFloat(updateProduct.weekendPriceMultiplier) : null,
+      weekdayPriceMultiplier: updateProduct.weekdayPriceMultiplier ? parseFloat(updateProduct.weekdayPriceMultiplier) : null,
+      happyHourDiscount: updateProduct.happyHourDiscount ? parseFloat(updateProduct.happyHourDiscount) : null,
+      happyHourStart: updateProduct.happyHourStart || null,
+      happyHourEnd: updateProduct.happyHourEnd || null
+    };
+
     const updatedProduct = new FormData();
     updatedProduct.append("imageFile", image);
     updatedProduct.append(
       "product",
-      new Blob([JSON.stringify(updateProduct)], { type: "application/json" })
+      new Blob([JSON.stringify(updatedProductData)], { type: "application/json" })
     );
   
 
@@ -192,6 +213,88 @@ const UpdateProduct = () => {
               id="stockQuantity"
             />
           </div>
+          
+          <div className="col-md-4">
+            <label className="form-label">
+              <h6>Initial Stock Quantity</h6>
+            </label>
+            <input
+              type="number"
+              className="form-control"
+              value={updateProduct.initialStockQuantity}
+              onChange={handleChange}
+              name="initialStockQuantity"
+            />
+          </div>
+
+          <div className="col-md-4">
+            <label className="form-label">
+              <h6>Weekend Price Multiplier</h6>
+            </label>
+            <input
+              type="number"
+              step="0.01"
+              className="form-control"
+              value={updateProduct.weekendPriceMultiplier}
+              onChange={handleChange}
+              name="weekendPriceMultiplier"
+            />
+          </div>
+
+          <div className="col-md-4">
+            <label className="form-label">
+              <h6>Weekday Price Multiplier</h6>
+            </label>
+            <input
+              type="number"
+              step="0.01"
+              className="form-control"
+              value={updateProduct.weekdayPriceMultiplier}
+              onChange={handleChange}
+              name="weekdayPriceMultiplier"
+            />
+          </div>
+
+          <div className="col-md-4">
+            <label className="form-label">
+              <h6>Happy Hour Discount (%)</h6>
+            </label>
+            <input
+              type="number"
+              step="0.1"
+              className="form-control"
+              value={updateProduct.happyHourDiscount}
+              onChange={handleChange}
+              name="happyHourDiscount"
+            />
+          </div>
+
+          <div className="col-md-4">
+            <label className="form-label">
+              <h6>Happy Hour Start</h6>
+            </label>
+            <input
+              type="time"
+              className="form-control"
+              value={updateProduct.happyHourStart}
+              onChange={handleChange}
+              name="happyHourStart"
+            />
+          </div>
+
+          <div className="col-md-4">
+            <label className="form-label">
+              <h6>Happy Hour End</h6>
+            </label>
+            <input
+              type="time"
+              className="form-control"
+              value={updateProduct.happyHourEnd}
+              onChange={handleChange}
+              name="happyHourEnd"
+            />
+          </div>
+          
           <div className="col-md-8">
             <label className="form-label">
               <h6>Image</h6>

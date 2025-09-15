@@ -104,6 +104,29 @@ const Product = () => {
                 Live Price
               </small>
             </span>
+            
+            {/* Display pricing strategy info if available */}
+            {product.weekendPriceMultiplier && (
+              <p style={{ fontSize: "0.9rem", margin: "0.5rem 0" }}>
+                Weekend Multiplier: {product.weekendPriceMultiplier}x
+              </p>
+            )}
+            
+            {product.weekdayPriceMultiplier && (
+              <p style={{ fontSize: "0.9rem", margin: "0.5rem 0" }}>
+                Weekday Multiplier: {product.weekdayPriceMultiplier}x
+              </p>
+            )}
+            
+            {product.happyHourDiscount && (
+              <p style={{ fontSize: "0.9rem", margin: "0.5rem 0" }}>
+                Happy Hour Discount: {product.happyHourDiscount}% 
+                {product.happyHourStart && product.happyHourEnd && (
+                  <span> ({product.happyHourStart} - {product.happyHourEnd})</span>
+                )}
+              </p>
+            )}
+
             <button
               className={`cart-btn ${
                 !product.productAvailable ? "disabled-btn" : ""
@@ -129,7 +152,18 @@ const Product = () => {
                 {product.stockQuantity}
               </i>
             </h6>
-          
+            <h6 style={{ marginBottom: "1rem" }}>
+              Initial Stock :{" "}
+              <i style={{ color: "blue", fontWeight: "bold" }}>
+                {product.initialStockQuantity}
+              </i>
+            </h6>
+            <h6 style={{ marginBottom: "1rem" }}>
+              Total Sales :{" "}
+              <i style={{ color: "purple", fontWeight: "bold" }}>
+                {product.salesCount || 0}
+              </i>
+            </h6>
           </div>
           <div className="update-button" style={{ display: "flex", gap: "1rem" }}>
             <button
